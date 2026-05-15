@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastAPI + PostgreSQL · Servicios Ciudadanos · SENA ADSO</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🏛️</div>
+    <div>
+      <div class="brand-name">FastAPI + PostgreSQL</div>
+      <div class="brand-sub">SENA ADSO 228118 · 38 horas</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Módulos del curso</div>
+    <a href="#modulo0" class="nav-item active">
+      <span class="nav-num">00</span><span>Preparación del entorno · 4h</span>
+    </a>
+    <a href="#modulo1" class="nav-item">
+      <span class="nav-num">01</span><span>Primeros pasos FastAPI · 4h</span>
+    </a>
+    <a href="#modulo2" class="nav-item">
+      <span class="nav-num">02</span><span>Modelos y SQLAlchemy · 4h</span>
+    </a>
+    <a href="#modulo3" class="nav-item">
+      <span class="nav-num">03</span><span>CRUD Completo · 6h</span>
+    </a>
+    <a href="#modulo4" class="nav-item">
+      <span class="nav-num">04</span><span>Autenticación JWT · 6h</span>
+    </a>
+    <a href="#modulo5" class="nav-item">
+      <span class="nav-num">05</span><span>Relaciones y Solicitudes · 6h</span>
+    </a>
+    <a href="#modulo6" class="nav-item">
+      <span class="nav-num">06</span><span>Filtros y Exportación · 4h</span>
+    </a>
+    <a href="#modulo7" class="nav-item">
+      <span class="nav-num">07</span><span>Proyecto Integrador · 4h</span>
+    </a>
+    <a href="#plantilla" class="nav-item">
+      <span class="nav-num">📐</span><span>Guía de Plantilla</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="progress-label">Progreso del curso</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:11%"></div>
+    </div>
+    <div class="progress-text" id="progressText">Módulo 0 de 8</div>
+  </div>
+</aside>
+
+<button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+<div class="overlay" id="overlay"></div>
+
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Guía de Aprendizaje SENA 2026 · Versión Aprendiz</div>
+    <h1 class="hero-title">FastAPI +<br><em>PostgreSQL</em></h1>
+    <p class="hero-desc">Sistema de Gestión de Servicios Ciudadanos. Del nivel básico al intermedio: API REST completa con autenticación, relaciones, filtros y exportación de datos. <strong>38 horas · Plantilla reutilizable para tu proyecto final.</strong></p>
+    <div class="hero-chips">
+      <span class="chip">Python 3.11+</span>
+      <span class="chip">FastAPI</span>
+      <span class="chip">PostgreSQL 16</span>
+      <span class="chip">SQLAlchemy</span>
+      <span class="chip">JWT + bcrypt</span>
+      <span class="chip">Pydantic v2</span>
+      <span class="chip">38 horas</span>
+    </div>
+
+    <div class="info-cards-hero">
+      <div class="ic-card">
+        <div class="ic-icon">🏛️</div>
+        <div class="ic-title">Sistema de dominio</div>
+        <div class="ic-desc">Servicios Ciudadanos — gestión de trámites municipales con ciudadanos, servicios y solicitudes.</div>
+      </div>
+      <div class="ic-card">
+        <div class="ic-icon">📐</div>
+        <div class="ic-title">Plantilla reutilizable</div>
+        <div class="ic-desc">El 70% del código es copiable a cualquier sistema: BiblioSmart, turnos médicos, inventarios.</div>
+      </div>
+      <div class="ic-card">
+        <div class="ic-icon">🚀</div>
+        <div class="ic-title">Desplegable en GitHub</div>
+        <div class="ic-desc">Proyecto completo en repositorio público con README, .env.example y estructura profesional.</div>
+      </div>
+    </div>
+
+    <!-- Estructura del proyecto -->
+    <div class="struct-box">
+      <div class="struct-title">Estructura del proyecto</div>
+      <div class="struct-grid">
+        <div class="struct-col">
+          <div class="struct-file dir">servicios_ciudadanos/</div>
+          <div class="struct-file dir indent1">app/</div>
+          <div class="struct-file indent2">__init__.py</div>
+          <div class="struct-file indent2 hl">main.py <span class="tag">punto de entrada</span></div>
+          <div class="struct-file indent2 hl">database.py <span class="tag">conexión PostgreSQL</span></div>
+          <div class="struct-file indent2 hl">models.py <span class="tag">tablas ORM</span></div>
+          <div class="struct-file indent2 hl">schemas.py <span class="tag">validación Pydantic</span></div>
+          <div class="struct-file indent2 hl">auth.py <span class="tag">JWT + bcrypt</span></div>
+          <div class="struct-file indent2 hl">dependencies.py <span class="tag">get_current_user</span></div>
+          <div class="struct-file indent2">utils.py</div>
+        </div>
+        <div class="struct-col">
+          <div class="struct-file dir indent2">routers/</div>
+          <div class="struct-file indent3">__init__.py</div>
+          <div class="struct-file indent3 hl">auth.py <span class="tag">registro + login</span></div>
+          <div class="struct-file indent3 hl">ciudadanos.py <span class="tag">CRUD</span></div>
+          <div class="struct-file indent3 hl">servicios.py <span class="tag">CRUD completo</span></div>
+          <div class="struct-file indent3 hl">solicitudes.py <span class="tag">relaciones + filtros</span></div>
+          <div class="struct-file">.env <span class="tag warn">NUNCA a GitHub</span></div>
+          <div class="struct-file">.env.example</div>
+          <div class="struct-file">.gitignore</div>
+          <div class="struct-file">requirements.txt</div>
+          <div class="struct-file">README.md</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 0 -->
+  <section class="module" id="modulo0">
+    <div class="module-header">
+      <div class="module-num">00</div>
+      <div>
+        <h2 class="module-title">Preparación del Entorno de Desarrollo</h2>
+        <p class="module-subtitle">4 horas · Configuración y verificación</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box">
+      <strong>Resultado de aprendizaje:</strong> Configurar un entorno de desarrollo profesional para construir APIs REST con FastAPI y PostgreSQL, verificar la conexión a la base de datos y comprender la estructura del proyecto.
+    </div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">A</span><span class="step-title">Herramientas a instalar</span></div>
+        <div class="tools-grid">
+          <a class="tool-card" href="https://www.python.org/downloads/" target="_blank"><div class="tool-icon">🐍</div><div class="tool-name">Python 3.11+</div><div class="tool-url">python.org/downloads</div></a>
+          <a class="tool-card" href="https://www.postgresql.org/download/" target="_blank"><div class="tool-icon">🐘</div><div class="tool-name">PostgreSQL 16</div><div class="tool-url">postgresql.org/download</div></a>
+          <a class="tool-card" href="https://code.visualstudio.com/" target="_blank"><div class="tool-icon">💙</div><div class="tool-name">VS Code</div><div class="tool-url">code.visualstudio.com</div></a>
+          <a class="tool-card" href="https://git-scm.com/" target="_blank"><div class="tool-icon">🔀</div><div class="tool-name">Git</div><div class="tool-url">git-scm.com</div></a>
+        </div>
+        <div class="info-box warn"><div class="ib-title">⚠ Durante la instalación de PostgreSQL</div><div class="ib-text">Anota la contraseña del usuario "postgres". La necesitarás en todos los módulos. Si la olvidas tendrás que reinstalar.</div></div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">B</span><span class="step-title">Crear la base de datos</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">sql · pgAdmin o psql</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>-- Opción 1: desde pgAdmin
+-- Clic derecho en Databases > Create > Database
+-- Nombre: servicios_ciudadanos  |  Owner: postgres
+
+-- Opción 2: desde terminal psql
+psql -U postgres
+CREATE DATABASE servicios_ciudadanos;
+\q</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">C</span><span class="step-title">Entorno virtual e instalación de dependencias</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">bash · terminal</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code># 1. Crear entorno virtual
+python -m venv venv
+
+# 2. Activar (Windows)
+venv\Scripts\activate
+
+# 2. Activar (Linux / macOS)
+source venv/bin/activate
+
+# 3. Instalar dependencias
+pip install fastapi uvicorn sqlalchemy psycopg2-binary
+pip install python-dotenv passlib[bcrypt] python-jose[cryptography]
+pip install python-multipart
+
+# 4. Guardar dependencias
+pip freeze > requirements.txt</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">D</span><span class="step-title">.env — Variables de entorno</span></div>
+        <div class="info-box warn"><div class="ib-title">⚠ IMPORTANTE: el .env NUNCA va a GitHub</div><div class="ib-text">Agrega <code>.env</code> a tu <code>.gitignore</code> desde el primer día. Usa <code>.env.example</code> como plantilla pública sin valores reales.</div></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">env · raíz del proyecto</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>DATABASE_URL=postgresql://postgres:TU_CONTRASENA@localhost:5432/servicios_ciudadanos
+SECRET_KEY=una-clave-secreta-muy-larga-y-aleatoria-cambiar-en-produccion
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">E</span><span class="step-title">database.py — Conexión a PostgreSQL</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/database.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+engine       = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+class Base(DeclarativeBase):
+    pass
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">F</span><span class="step-title">main.py — Primer arranque</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/main.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from fastapi import FastAPI
+from app.database import engine, Base
+
+app = FastAPI(
+    title="API Servicios Ciudadanos",
+    description="Sistema de gestión de trámites para ciudadanos",
+    version="1.0.0"
+)
+
+@app.on_event("startup")
+def startup():
+    Base.metadata.create_all(bind=engine)
+
+@app.get("/")
+def raiz():
+    return {"mensaje": "API Servicios Ciudadanos funcionando", "version": "1.0"}
+
+# Ejecutar con:
+# uvicorn app.main:app --reload</code></pre>
+        </div>
+        <div class="info-box info"><div class="ib-title">💡 Verificar en el navegador</div><div class="ib-text">Visita <code>http://127.0.0.1:8000/docs</code> para ver el Swagger UI generado automáticamente por FastAPI. Aquí probarás todos tus endpoints durante el curso.</div></div>
+      </div>
+    </div>
+
+    <div class="entregable-box">
+      <div class="ent-title">✅ Entregables del Módulo 0</div>
+      <ul>
+        <li>Captura de pgAdmin mostrando la base de datos <code>servicios_ciudadanos</code></li>
+        <li>Captura del terminal con uvicorn corriendo sin errores</li>
+        <li>Captura de <code>/docs</code> con el endpoint GET / visible y ejecutado</li>
+        <li>Archivo <code>requirements.txt</code> con todas las dependencias</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MÓDULO 1 -->
+  <section class="module" id="modulo1">
+    <div class="module-header">
+      <div class="module-num">01</div>
+      <div>
+        <h2 class="module-title">Primeros Pasos con FastAPI</h2>
+        <p class="module-subtitle">4 horas · Teórico-práctico</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box"><strong>Resultado de aprendizaje:</strong> Construir endpoints REST con FastAPI, usar parámetros de ruta y consulta, definir modelos de respuesta con Pydantic y manejar errores HTTP apropiadamente.</div>
+
+    <div class="theory-box">
+      <h3>Verbos HTTP y su uso</h3>
+      <div class="http-table">
+        <div class="ht-row header"><div>Verbo</div><div>Acción</div><div>Ejemplo</div><div>Cuándo usarlo</div></div>
+        <div class="ht-row"><div class="badge-get">GET</div><div>Obtener datos</div><div>/ciudadanos/</div><div>Listar o consultar</div></div>
+        <div class="ht-row"><div class="badge-post">POST</div><div>Crear nuevo</div><div>/ciudadanos/</div><div>Insertar un registro</div></div>
+        <div class="ht-row"><div class="badge-put">PUT</div><div>Actualizar todo</div><div>/ciudadanos/5</div><div>Reemplazar un registro</div></div>
+        <div class="ht-row"><div class="badge-patch">PATCH</div><div>Actualizar parcial</div><div>/ciudadanos/5</div><div>Modificar campos</div></div>
+        <div class="ht-row"><div class="badge-del">DELETE</div><div>Eliminar</div><div>/ciudadanos/5</div><div>Borrar un registro</div></div>
+      </div>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">A</span><span class="step-title">Parámetros de ruta y de consulta</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/routers/ciudadanos.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from fastapi import APIRouter, HTTPException, Query
+
+router = APIRouter(prefix="/ciudadanos", tags=["Ciudadanos"])
+
+# Parámetro de RUTA — va en la URL: /ciudadanos/5
+@router.get("/{ciudadano_id}")
+def obtener_ciudadano(ciudadano_id: int):
+    if ciudadano_id <= 0:
+        raise HTTPException(status_code=400, detail="ID debe ser positivo")
+    return {"id": ciudadano_id, "mensaje": "Ciudadano encontrado"}
+
+# Parámetros de CONSULTA — /ciudadanos/?municipio=Bogota&activo=true
+@router.get("/")
+def listar_ciudadanos(
+    municipio: str  = Query(None, description="Filtrar por municipio"),
+    activo:    bool = Query(True, description="Solo ciudadanos activos"),
+    skip:      int  = Query(0,    ge=0, description="Registros a omitir"),
+    limit:     int  = Query(10,   ge=1, le=100, description="Máximo por página"),
+):
+    return {"municipio": municipio, "activo": activo, "skip": skip, "limit": limit}</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">B</span><span class="step-title">Schemas Pydantic — el patrón Base / Create / Response</span></div>
+        <div class="info-box info"><div class="ib-title">💡 Por qué tres schemas por entidad</div><div class="ib-text"><strong>Base:</strong> campos comunes. <strong>Create:</strong> para recibir datos (incluye contraseña). <strong>Response:</strong> para enviar datos (NUNCA incluye contraseña). Este patrón se repite igual en todos los módulos.</div></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/schemas.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from pydantic import BaseModel, EmailStr
+from datetime import datetime
+from typing import Optional
+
+class CiudadanoBase(BaseModel):
+    nombre:           str
+    apellido:         str
+    numero_documento: str
+    correo:           EmailStr
+    municipio:        str
+
+class CiudadanoCreate(CiudadanoBase):
+    contrasena: str          # Solo en Create, nunca en Response
+
+class CiudadanoResponse(CiudadanoBase):
+    id:             int
+    activo:         bool
+    fecha_registro: datetime
+    model_config = {"from_attributes": True}  # Lee desde objetos SQLAlchemy</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">C</span><span class="step-title">Códigos de respuesta HTTP más usados</span></div>
+        <div class="http-codes">
+          <div class="hc-row ok"><span class="hc-code">200</span><span>OK — operación exitosa (GET, PUT, PATCH)</span></div>
+          <div class="hc-row ok"><span class="hc-code">201</span><span>Created — recurso creado (POST)</span></div>
+          <div class="hc-row ok"><span class="hc-code">204</span><span>No Content — éxito sin cuerpo (DELETE)</span></div>
+          <div class="hc-row err"><span class="hc-code">400</span><span>Bad Request — datos de entrada inválidos</span></div>
+          <div class="hc-row err"><span class="hc-code">401</span><span>Unauthorized — sin token o token inválido</span></div>
+          <div class="hc-row err"><span class="hc-code">403</span><span>Forbidden — token válido pero sin permisos</span></div>
+          <div class="hc-row err"><span class="hc-code">404</span><span>Not Found — el recurso no existe</span></div>
+          <div class="hc-row err"><span class="hc-code">409</span><span>Conflict — duplicado (correo o documento ya existe)</span></div>
+          <div class="hc-row err"><span class="hc-code">422</span><span>Unprocessable Entity — falló la validación de Pydantic</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">D</span><span class="step-title">Registrar routers en main.py</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/main.py actualizado</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from fastapi import FastAPI
+from app.database import engine, Base
+from app.routers import ciudadanos, servicios, solicitudes
+
+app = FastAPI(title="API Servicios Ciudadanos", version="1.0.0")
+
+app.include_router(ciudadanos.router)
+app.include_router(servicios.router)
+app.include_router(solicitudes.router)
+
+@app.get("/")
+def raiz():
+    return {"estado": "activo", "docs": "/docs"}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="entregable-box">
+      <div class="ent-title">✅ Entregables del Módulo 1</div>
+      <ul>
+        <li>Captura de <code>/docs</code> mostrando al menos 5 endpoints documentados</li>
+        <li>Captura de una respuesta 404 generada desde Swagger</li>
+        <li>Captura de una respuesta 400 por dato inválido</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MÓDULO 2 -->
+  <section class="module" id="modulo2">
+    <div class="module-header">
+      <div class="module-num">02</div>
+      <div>
+        <h2 class="module-title">Modelos y Base de Datos con SQLAlchemy</h2>
+        <p class="module-subtitle">4 horas · Teórico-práctico</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box"><strong>Resultado de aprendizaje:</strong> Definir las tres tablas del proyecto como modelos SQLAlchemy, crear las tablas en PostgreSQL y usar sesiones de base de datos en los endpoints.</div>
+
+    <div class="theory-box">
+      <h3>¿Qué es un ORM?</h3>
+      <div class="theory-grid">
+        <div class="theory-card"><div class="tc-icon">🐍</div><div class="tc-title">Escribes Python</div><p>Defines clases Python. SQLAlchemy genera el SQL automáticamente.</p></div>
+        <div class="theory-card"><div class="tc-icon">🔄</div><div class="tc-title">Portabilidad</div><p>Cambias de PostgreSQL a SQLite solo cambiando la URL de conexión en .env.</p></div>
+        <div class="theory-card"><div class="tc-icon">🛡️</div><div class="tc-title">Seguridad</div><p>Protección automática contra SQL Injection en todas las consultas.</p></div>
+      </div>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">A</span><span class="step-title">models.py — Las tres tablas del proyecto</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/models.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from sqlalchemy import Column, Integer, String, Float, Boolean, DateTime, Text, ForeignKey
+from sqlalchemy.orm import relationship
+from datetime import datetime, timezone
+from app.database import Base
+
+# ── TABLA 1: ciudadanos ──────────────────────────────────
+class Ciudadano(Base):
+    __tablename__ = "ciudadanos"
+    id               = Column(Integer, primary_key=True, index=True)
+    nombre           = Column(String(100), nullable=False)
+    apellido         = Column(String(100), nullable=False)
+    numero_documento = Column(String(20), unique=True, nullable=False, index=True)
+    tipo_documento   = Column(String(20), default="CC")
+    correo           = Column(String(150), unique=True, nullable=False)
+    telefono         = Column(String(20), nullable=True)
+    municipio        = Column(String(100), nullable=False)
+    contrasena_hash  = Column(String(255), nullable=False)
+    activo           = Column(Boolean, default=True)
+    fecha_registro   = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    solicitudes      = relationship("Solicitud", back_populates="ciudadano")
+
+# ── TABLA 2: servicios ───────────────────────────────────
+class Servicio(Base):
+    __tablename__ = "servicios"
+    id                    = Column(Integer, primary_key=True, index=True)
+    nombre                = Column(String(200), nullable=False)
+    descripcion           = Column(Text, nullable=True)
+    categoria             = Column(String(100), nullable=False)
+    tiempo_respuesta_dias = Column(Integer, default=5)
+    costo                 = Column(Float, default=0.0)
+    requiere_cita         = Column(Boolean, default=False)
+    activo                = Column(Boolean, default=True)
+    solicitudes           = relationship("Solicitud", back_populates="servicio")
+
+# ── TABLA 3 (intermedia M-M): solicitudes ────────────────
+class Solicitud(Base):
+    __tablename__   = "solicitudes"
+    id              = Column(Integer, primary_key=True, index=True)
+    id_ciudadano    = Column(Integer, ForeignKey("ciudadanos.id"), nullable=False)
+    id_servicio     = Column(Integer, ForeignKey("servicios.id"), nullable=False)
+    fecha_solicitud = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    estado          = Column(String(30), default="pendiente")
+    observaciones   = Column(Text, nullable=True)
+    ciudadano       = relationship("Ciudadano", back_populates="solicitudes")
+    servicio        = relationship("Servicio", back_populates="solicitudes")</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">B</span><span class="step-title">Inyección de sesión con Depends()</span></div>
+        <div class="info-box info"><div class="ib-title">💡 Por qué usar Depends(get_db)</div><div class="ib-text">get_db() abre la sesión, la cede al endpoint y la cierra automáticamente al terminar — aunque haya errores. Esto previene fugas de conexiones en la base de datos.</div></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · patrón de uso en endpoints</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from fastapi import Depends
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import Servicio
+
+@router.get("/servicios/")
+def listar_servicios(db: Session = Depends(get_db)):
+    # db es una sesión activa a PostgreSQL
+    servicios = db.query(Servicio).all()
+    return servicios</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">C</span><span class="step-title">Insertar datos de prueba desde pgAdmin</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">sql · pgAdmin Query Tool</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>INSERT INTO servicios (nombre, descripcion, categoria, tiempo_respuesta_dias, costo, activo)
+VALUES
+  ('Certificado de residencia', 'Certifica lugar de residencia', 'Certificados', 3, 0, true),
+  ('Licencia de construcción',  'Permiso para construir',        'Licencias',    15, 150000, true),
+  ('Registro civil',            'Registro de nacimiento',        'Registros',    5, 0, true);
+
+-- Verificar:
+SELECT * FROM servicios;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="entregable-box">
+      <div class="ent-title">✅ Entregables del Módulo 2</div>
+      <ul>
+        <li>Captura de pgAdmin mostrando las 3 tablas creadas con sus columnas</li>
+        <li>Captura del Query Tool con SELECT mostrando los 3 servicios insertados</li>
+        <li>Captura del terminal mostrando que la aplicación arranca sin errores</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MÓDULO 3 -->
+  <section class="module" id="modulo3">
+    <div class="module-header">
+      <div class="module-num">03</div>
+      <div>
+        <h2 class="module-title">CRUD Completo</h2>
+        <p class="module-subtitle">6 horas · Práctico</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box"><strong>Resultado de aprendizaje:</strong> Implementar las cinco operaciones CRUD sobre las tablas servicios y ciudadanos conectadas a PostgreSQL, con schemas Pydantic separados para entrada y salida, validaciones de unicidad y manejo de errores.</div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">A</span><span class="step-title">Schemas Pydantic para Servicio</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/schemas.py — sección Servicio</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from pydantic import BaseModel, Field
+from typing import Optional
+
+class ServicioBase(BaseModel):
+    nombre:               str
+    descripcion:          Optional[str] = None
+    categoria:            str
+    tiempo_respuesta_dias: int   = 5
+    costo:                float  = 0.0
+    requiere_cita:        bool   = False
+
+class ServicioCreate(ServicioBase):
+    pass
+
+class ServicioUpdate(BaseModel):          # Todos los campos opcionales
+    nombre:               Optional[str]   = None
+    descripcion:          Optional[str]   = None
+    categoria:            Optional[str]   = None
+    tiempo_respuesta_dias: Optional[int]  = None
+    costo:                Optional[float] = None
+    requiere_cita:        Optional[bool]  = None
+    activo:               Optional[bool]  = None
+
+class ServicioResponse(ServicioBase):
+    id:     int
+    activo: bool
+    model_config = {"from_attributes": True}</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">B</span><span class="step-title">CRUD completo de Servicios</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/routers/servicios.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from fastapi import APIRouter, HTTPException, Depends, status
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import Servicio
+from app.schemas import ServicioCreate, ServicioUpdate, ServicioResponse
+from typing import List
+
+router = APIRouter(prefix="/servicios", tags=["Servicios"])
+
+# ── CREATE ──────────────────────────────────────────────────
+@router.post("/", response_model=ServicioResponse, status_code=status.HTTP_201_CREATED)
+def crear_servicio(datos: ServicioCreate, db: Session = Depends(get_db)):
+    servicio = Servicio(**datos.model_dump())
+    db.add(servicio)
+    db.commit()
+    db.refresh(servicio)
+    return servicio
+
+# ── READ ALL ─────────────────────────────────────────────────
+@router.get("/", response_model=List[ServicioResponse])
+def listar_servicios(skip: int = 0, limit: int = 20, db: Session = Depends(get_db)):
+    return db.query(Servicio).filter(Servicio.activo == True).offset(skip).limit(limit).all()
+
+# ── READ ONE ─────────────────────────────────────────────────
+@router.get("/{servicio_id}", response_model=ServicioResponse)
+def obtener_servicio(servicio_id: int, db: Session = Depends(get_db)):
+    servicio = db.query(Servicio).filter(Servicio.id == servicio_id).first()
+    if not servicio:
+        raise HTTPException(status_code=404, detail="Servicio no encontrado")
+    return servicio
+
+# ── UPDATE PUT — reemplaza todos los campos ──────────────────
+@router.put("/{servicio_id}", response_model=ServicioResponse)
+def actualizar_servicio(servicio_id: int, datos: ServicioCreate, db: Session = Depends(get_db)):
+    servicio = db.query(Servicio).filter(Servicio.id == servicio_id).first()
+    if not servicio:
+        raise HTTPException(status_code=404, detail="Servicio no encontrado")
+    for campo, valor in datos.model_dump().items():
+        setattr(servicio, campo, valor)
+    db.commit()
+    db.refresh(servicio)
+    return servicio
+
+# ── PATCH — actualiza solo los campos enviados ───────────────
+@router.patch("/{servicio_id}", response_model=ServicioResponse)
+def actualizar_parcial(servicio_id: int, datos: ServicioUpdate, db: Session = Depends(get_db)):
+    servicio = db.query(Servicio).filter(Servicio.id == servicio_id).first()
+    if not servicio:
+        raise HTTPException(status_code=404, detail="Servicio no encontrado")
+    for campo, valor in datos.model_dump(exclude_unset=True).items():
+        setattr(servicio, campo, valor)
+    db.commit()
+    db.refresh(servicio)
+    return servicio
+
+# ── DELETE — borrado lógico (no elimina físicamente) ─────────
+@router.delete("/{servicio_id}", status_code=status.HTTP_204_NO_CONTENT)
+def eliminar_servicio(servicio_id: int, db: Session = Depends(get_db)):
+    servicio = db.query(Servicio).filter(Servicio.id == servicio_id).first()
+    if not servicio:
+        raise HTTPException(status_code=404, detail="Servicio no encontrado")
+    servicio.activo = False   # borrado lógico: preserva historial
+    db.commit()</code></pre>
+        </div>
+        <div class="info-box info"><div class="ib-title">💡 Borrado lógico vs borrado físico</div><div class="ib-text">Usar <code>activo = False</code> en lugar de <code>db.delete()</code> preserva el historial de solicitudes asociadas al servicio. Es la práctica profesional recomendada en sistemas de gestión.</div></div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">C</span><span class="step-title">Validaciones de unicidad en base de datos</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · POST /ciudadanos/ con validación de duplicados</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>@router.post("/", response_model=CiudadanoResponse, status_code=201)
+def crear_ciudadano(datos: CiudadanoCreate, db: Session = Depends(get_db)):
+    # Verificar documento único
+    if db.query(Ciudadano).filter(Ciudadano.numero_documento == datos.numero_documento).first():
+        raise HTTPException(409, "Ya existe un ciudadano con ese documento")
+    # Verificar correo único
+    if db.query(Ciudadano).filter(Ciudadano.correo == datos.correo).first():
+        raise HTTPException(409, "Ya existe un ciudadano con ese correo")
+
+    ciudadano = Ciudadano(**datos.model_dump())
+    db.add(ciudadano)
+    db.commit()
+    db.refresh(ciudadano)
+    return ciudadano</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">D</span><span class="step-title">Manejador global de errores</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/main.py — agregar después de crear la app</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code">from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi import Request
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, exc: RequestValidationError):
+    errores = []
+    for error in exc.errors():
+        errores.append({
+            "campo":   " -> ".join(str(x) for x in error["loc"]),
+            "mensaje": error["msg"],
+            "valor":   error.get("input")
+        })
+    return JSONResponse(
+        status_code=422,
+        content={"error": "Datos inválidos", "detalle": errores}
+    )</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="entregable-box">
+      <div class="ent-title">✅ Entregables del Módulo 3</div>
+      <ul>
+        <li>Captura de POST /servicios/ con respuesta 201 y el objeto creado</li>
+        <li>Captura de PATCH /servicios/{id} modificando solo el campo <code>costo</code></li>
+        <li>Captura de DELETE /servicios/{id} y GET / mostrando que ya no aparece</li>
+        <li>Captura de error 409 al intentar registrar documento duplicado</li>
+        <li>Captura de pgAdmin con los datos reales en las tablas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MÓDULO 4 -->
+  <section class="module" id="modulo4">
+    <div class="module-header">
+      <div class="module-num">04</div>
+      <div>
+        <h2 class="module-title">Autenticación y Seguridad con JWT</h2>
+        <p class="module-subtitle">6 horas · Teórico-práctico</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box"><strong>Resultado de aprendizaje:</strong> Implementar autenticación completa: registro con contraseña hasheada, login con JWT y protección de endpoints para que solo usuarios autenticados accedan.</div>
+
+    <div class="theory-box">
+      <h3>Estructura de un JWT</h3>
+      <div class="jwt-diagram">
+        <div class="jwt-part header-part"><div class="jwt-label">Header</div><div class="jwt-content">{"alg": "HS256", "typ": "JWT"}</div></div>
+        <div class="jwt-dot">.</div>
+        <div class="jwt-part payload-part"><div class="jwt-label">Payload</div><div class="jwt-content">{"sub": "15", "correo": "ana@mail.com", "exp": 1234567890}</div></div>
+        <div class="jwt-dot">.</div>
+        <div class="jwt-part sig-part"><div class="jwt-label">Signature</div><div class="jwt-content">firma digital — verifica que el token no fue modificado</div></div>
+      </div>
+      <div class="info-box warn" style="margin-top:14px"><div class="ib-title">⚠ Nunca pongas datos sensibles en el payload</div><div class="ib-text">El payload del JWT es solo Base64 — cualquiera puede decodificarlo. No incluyas contraseñas, tarjetas de crédito ni información confidencial.</div></div>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">A</span><span class="step-title">auth.py — Hash de contraseñas y tokens JWT</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/auth.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from passlib.context import CryptContext
+from jose import JWTError, jwt
+from datetime import datetime, timedelta, timezone
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+SECRET_KEY  = os.getenv("SECRET_KEY")
+ALGORITHM   = os.getenv("ALGORITHM", "HS256")
+EXPIRE_MIN  = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def hashear_contrasena(contrasena: str) -> str:
+    return pwd_context.hash(contrasena)
+
+def verificar_contrasena(plana: str, hashed: str) -> bool:
+    return pwd_context.verify(plana, hashed)
+
+def crear_token(data: dict) -> str:
+    payload = data.copy()
+    expira  = datetime.now(timezone.utc) + timedelta(minutes=EXPIRE_MIN)
+    payload.update({"exp": expira})
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+def verificar_token(token: str) -> dict:
+    try:
+        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    except JWTError:
+        return None</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">B</span><span class="step-title">routers/auth.py — Registro y Login</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/routers/auth.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from fastapi import APIRouter, HTTPException, Depends
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import Ciudadano
+from app.schemas import CiudadanoCreate, CiudadanoResponse
+from app.auth import hashear_contrasena, verificar_contrasena, crear_token
+
+router        = APIRouter(prefix="/auth", tags=["Autenticación"])
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+
+@router.post("/registro", response_model=CiudadanoResponse, status_code=201)
+def registrar(datos: CiudadanoCreate, db: Session = Depends(get_db)):
+    if db.query(Ciudadano).filter(Ciudadano.correo == datos.correo).first():
+        raise HTTPException(409, "El correo ya está registrado")
+    ciudadano = Ciudadano(
+        nombre=datos.nombre, apellido=datos.apellido,
+        numero_documento=datos.numero_documento,
+        correo=datos.correo, municipio=datos.municipio,
+        contrasena_hash=hashear_contrasena(datos.contrasena)
+    )
+    db.add(ciudadano)
+    db.commit()
+    db.refresh(ciudadano)
+    return ciudadano
+
+@router.post("/login")
+def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    ciudadano = db.query(Ciudadano).filter(Ciudadano.correo == form.username).first()
+    if not ciudadano or not verificar_contrasena(form.password, ciudadano.contrasena_hash):
+        raise HTTPException(401, "Credenciales incorrectas")
+    token = crear_token({
+        "sub":    str(ciudadano.id),
+        "correo": ciudadano.correo,
+        "rol":    "ciudadano"
+    })
+    return {"access_token": token, "token_type": "bearer"}</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">C</span><span class="step-title">dependencies.py — Proteger endpoints</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/dependencies.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from fastapi import Depends, HTTPException
+from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import Ciudadano
+from app.auth import verificar_token
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+
+def get_current_user(
+    token: str         = Depends(oauth2_scheme),
+    db:    Session     = Depends(get_db)
+) -> Ciudadano:
+    payload = verificar_token(token)
+    if not payload:
+        raise HTTPException(401, "Token inválido o expirado")
+    ciudadano = db.query(Ciudadano).filter(
+        Ciudadano.id == int(payload["sub"])
+    ).first()
+    if not ciudadano or not ciudadano.activo:
+        raise HTTPException(401, "Usuario no encontrado o inactivo")
+    return ciudadano
+
+# Uso en cualquier endpoint protegido:
+# @router.get("/mis-solicitudes")
+# def mis_solicitudes(current_user: Ciudadano = Depends(get_current_user), ...)</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">D</span><span class="step-title">GET /ciudadanos/me — Endpoint protegido</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/routers/ciudadanos.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code">@router.get("/me", response_model=CiudadanoResponse)
+def mi_perfil(current_user: Ciudadano = Depends(get_current_user)):
+    """Devuelve el perfil del ciudadano autenticado"""
+    return current_user</code></pre>
+        </div>
+        <div class="info-box info"><div class="ib-title">💡 Cómo usar el token en Swagger</div><div class="ib-text">En <code>/docs</code> haz clic en el botón <strong>Authorize 🔒</strong> (arriba a la derecha), pega el <code>access_token</code> que devolvió el login y haz clic en Authorize. Todos los endpoints protegidos usarán ese token automáticamente.</div></div>
+      </div>
+    </div>
+
+    <div class="entregable-box">
+      <div class="ent-title">✅ Entregables del Módulo 4</div>
+      <ul>
+        <li>Captura del flujo: POST /auth/registro → POST /auth/login → respuesta con token</li>
+        <li>Captura de pgAdmin mostrando la contraseña hasheada (hash bcrypt) en la tabla</li>
+        <li>Captura de GET /ciudadanos/me devolviendo 401 sin token y 200 con token</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MÓDULO 5 -->
+  <section class="module" id="modulo5">
+    <div class="module-header">
+      <div class="module-num">05</div>
+      <div>
+        <h2 class="module-title">Relaciones entre Tablas y CRUD de Solicitudes</h2>
+        <p class="module-subtitle">6 horas · Práctico</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box"><strong>Resultado de aprendizaje:</strong> Implementar el CRUD de la tabla intermedia solicitudes, cargar relaciones entre tablas eficientemente y usar paginación básica.</div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">A</span><span class="step-title">Schemas anidados para Solicitud</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/schemas.py — sección Solicitud</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from pydantic import BaseModel
+from datetime import datetime
+from typing import Optional
+
+class SolicitudCreate(BaseModel):
+    id_servicio:   int
+    observaciones: Optional[str] = None
+
+class SolicitudResponse(BaseModel):
+    id:             int
+    id_ciudadano:   int
+    id_servicio:    int
+    fecha_solicitud: datetime
+    estado:         str
+    observaciones:  Optional[str]
+    model_config = {"from_attributes": True}
+
+# Schemas simples para datos anidados
+class CiudadanoSimple(BaseModel):
+    id: int; nombre: str; apellido: str; correo: str
+    model_config = {"from_attributes": True}
+
+class ServicioSimple(BaseModel):
+    id: int; nombre: str; categoria: str
+    model_config = {"from_attributes": True}
+
+# Schema enriquecido con datos relacionados
+class SolicitudDetalle(SolicitudResponse):
+    ciudadano: CiudadanoSimple
+    servicio:  ServicioSimple</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">B</span><span class="step-title">routers/solicitudes.py — CRUD completo</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · app/routers/solicitudes.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>from fastapi import APIRouter, HTTPException, Depends, status
+from sqlalchemy.orm import Session, joinedload
+from app.database import get_db
+from app.models import Solicitud, Servicio, Ciudadano
+from app.schemas import SolicitudCreate, SolicitudResponse, SolicitudDetalle
+from app.dependencies import get_current_user
+from typing import List
+
+router = APIRouter(prefix="/solicitudes", tags=["Solicitudes"])
+
+# ── CREAR solicitud (solo ciudadano autenticado) ─────────────
+@router.post("/", response_model=SolicitudResponse, status_code=201)
+def crear_solicitud(
+    datos:        SolicitudCreate,
+    current_user: Ciudadano = Depends(get_current_user),
+    db:           Session   = Depends(get_db)
+):
+    # Verificar que el servicio existe y está activo
+    servicio = db.query(Servicio).filter(
+        Servicio.id == datos.id_servicio, Servicio.activo == True
+    ).first()
+    if not servicio:
+        raise HTTPException(404, "Servicio no encontrado o inactivo")
+
+    # Verificar que no haya solicitud activa del mismo servicio
+    existente = db.query(Solicitud).filter(
+        Solicitud.id_ciudadano == current_user.id,
+        Solicitud.id_servicio  == datos.id_servicio,
+        Solicitud.estado.in_(["pendiente", "en_proceso"])
+    ).first()
+    if existente:
+        raise HTTPException(409, "Ya tienes una solicitud activa para este servicio")
+
+    solicitud = Solicitud(id_ciudadano=current_user.id, **datos.model_dump())
+    db.add(solicitud)
+    db.commit()
+    db.refresh(solicitud)
+    return solicitud
+
+# ── MIS SOLICITUDES — ciudadano ve las suyas ─────────────────
+@router.get("/mis-solicitudes", response_model=List[SolicitudDetalle])
+def mis_solicitudes(
+    current_user: Ciudadano = Depends(get_current_user),
+    db:           Session   = Depends(get_db)
+):
+    return db.query(Solicitud).options(
+        joinedload(Solicitud.servicio)
+    ).filter(Solicitud.id_ciudadano == current_user.id).all()
+
+# ── LISTAR TODAS con paginación ──────────────────────────────
+@router.get("/", response_model=List[SolicitudDetalle])
+def listar_solicitudes(skip: int = 0, limit: int = 20, db: Session = Depends(get_db)):
+    return db.query(Solicitud).options(
+        joinedload(Solicitud.ciudadano),
+        joinedload(Solicitud.servicio)
+    ).offset(skip).limit(limit).all()
+
+# ── CAMBIAR ESTADO ───────────────────────────────────────────
+@router.patch("/{solicitud_id}/estado", response_model=SolicitudResponse)
+def cambiar_estado(solicitud_id: int, estado: str, db: Session = Depends(get_db)):
+    estados_validos = ["pendiente", "en_proceso", "completado", "rechazado"]
+    if estado not in estados_validos:
+        raise HTTPException(400, f"Estado inválido. Opciones: {estados_validos}")
+    sol = db.query(Solicitud).filter(Solicitud.id == solicitud_id).first()
+    if not sol:
+        raise HTTPException(404, "Solicitud no encontrada")
+    sol.estado = estado
+    db.commit()
+    db.refresh(sol)
+    return sol</code></pre>
+        </div>
+        <div class="info-box info"><div class="ib-title">💡 Por qué usar joinedload()</div><div class="ib-text"><code>joinedload()</code> carga la relación en una sola consulta SQL con JOIN. Sin esto, SQLAlchemy haría una consulta extra por cada solicitud — el problema N+1. Para listas siempre usa <code>joinedload</code> o <code>selectinload</code>.</div></div>
+      </div>
+    </div>
+
+    <div class="entregable-box">
+      <div class="ent-title">✅ Entregables del Módulo 5</div>
+      <ul>
+        <li>Captura de POST /solicitudes/ creando una solicitud (respuesta 201)</li>
+        <li>Captura del error 409 al intentar duplicar una solicitud activa</li>
+        <li>Captura de GET /solicitudes/mis-solicitudes con datos del servicio anidados</li>
+        <li>Captura de PATCH cambiando el estado de una solicitud</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MÓDULO 6 -->
+  <section class="module" id="modulo6">
+    <div class="module-header">
+      <div class="module-num">06</div>
+      <div>
+        <h2 class="module-title">Filtros, Búsqueda y Exportación</h2>
+        <p class="module-subtitle">4 horas · Práctico</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box"><strong>Resultado de aprendizaje:</strong> Implementar filtros dinámicos combinables, búsqueda por texto insensible a mayúsculas, paginación con metadatos y exportación a CSV.</div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">A</span><span class="step-title">Filtros dinámicos en solicitudes</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · GET /solicitudes/buscar</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code">from sqlalchemy import or_
+from fastapi import Query
+
+@router.get("/buscar", response_model=dict)
+def buscar_solicitudes(
+    estado:    str = Query(None, description="Filtrar por estado"),
+    municipio: str = Query(None, description="Municipio del ciudadano"),
+    categoria: str = Query(None, description="Categoría del servicio"),
+    busqueda:  str = Query(None, description="Texto libre en nombre/apellido"),
+    orden:     str = Query("desc", pattern="^(asc|desc)$"),
+    page:      int = Query(1,  ge=1),
+    per_page:  int = Query(10, ge=1, le=100),
+    db: Session = Depends(get_db)
+):
+    query = db.query(Solicitud).options(
+        joinedload(Solicitud.ciudadano),
+        joinedload(Solicitud.servicio)
+    )
+
+    if estado:
+        query = query.filter(Solicitud.estado == estado)
+    if municipio:
+        query = query.join(Ciudadano).filter(
+            Ciudadano.municipio.ilike(f"%{municipio}%")
+        )
+    if categoria:
+        query = query.join(Servicio).filter(
+            Servicio.categoria.ilike(f"%{categoria}%")
+        )
+    if busqueda:
+        termino = f"%{busqueda}%"
+        query = query.join(Ciudadano).filter(or_(
+            Ciudadano.nombre.ilike(termino),
+            Ciudadano.apellido.ilike(termino),
+            Ciudadano.numero_documento.ilike(termino)
+        ))
+
+    if orden == "asc":
+        query = query.order_by(Solicitud.fecha_solicitud.asc())
+    else:
+        query = query.order_by(Solicitud.fecha_solicitud.desc())
+
+    total    = query.count()
+    skip     = (page - 1) * per_page
+    items    = query.offset(skip).limit(per_page).all()
+    paginas  = (total + per_page - 1) // per_page
+
+    return {
+        "total":    total,
+        "pagina":   page,
+        "por_pagina": per_page,
+        "paginas":  paginas,
+        "datos":    items
+    }</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">B</span><span class="step-title">Búsqueda en servicios</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · GET /servicios/buscar</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>@router.get("/buscar", response_model=List[ServicioResponse])
+def buscar_servicios(
+    texto:     str   = Query(None, description="Buscar en nombre y descripción"),
+    categoria: str   = Query(None),
+    costo_max: float = Query(None, ge=0),
+    gratuito:  bool  = Query(None),
+    db: Session = Depends(get_db)
+):
+    query = db.query(Servicio).filter(Servicio.activo == True)
+
+    if texto:
+        query = query.filter(or_(
+            Servicio.nombre.ilike(f"%{texto}%"),
+            Servicio.descripcion.ilike(f"%{texto}%")
+        ))
+    if categoria:
+        query = query.filter(Servicio.categoria.ilike(f"%{categoria}%"))
+    if costo_max is not None:
+        query = query.filter(Servicio.costo <= costo_max)
+    if gratuito is not None:
+        query = query.filter(Servicio.costo == 0 if gratuito else Servicio.costo > 0)
+
+    return query.order_by(Servicio.nombre.asc()).all()</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">C</span><span class="step-title">Exportación a CSV</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">python · GET /solicitudes/exportar/csv</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code>import csv, io
+from fastapi.responses import StreamingResponse
+
+@router.get("/exportar/csv")
+def exportar_csv(
+    estado: str = Query(None, description="Filtrar por estado (opcional)"),
+    db: Session = Depends(get_db)
+):
+    query = db.query(Solicitud).options(
+        joinedload(Solicitud.ciudadano),
+        joinedload(Solicitud.servicio)
+    )
+    if estado:
+        query = query.filter(Solicitud.estado == estado)
+    solicitudes = query.all()
+
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow([
+        "ID", "Ciudadano", "Documento", "Municipio",
+        "Servicio", "Categoría", "Estado", "Fecha Solicitud", "Observaciones"
+    ])
+    for s in solicitudes:
+        writer.writerow([
+            s.id,
+            f"{s.ciudadano.nombre} {s.ciudadano.apellido}",
+            s.ciudadano.numero_documento,
+            s.ciudadano.municipio,
+            s.servicio.nombre,
+            s.servicio.categoria,
+            s.estado,
+            s.fecha_solicitud.strftime("%Y-%m-%d %H:%M"),
+            s.observaciones or ""
+        ])
+    output.seek(0)
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=solicitudes.csv"}
+    )</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="entregable-box">
+      <div class="ent-title">✅ Entregables del Módulo 6</div>
+      <ul>
+        <li>Captura de GET /solicitudes/buscar con filtro de estado y metadatos de paginación</li>
+        <li>Captura de búsqueda combinada (2 filtros) con resultados correctos</li>
+        <li>Captura de GET /servicios/buscar filtrando por <code>gratuito=true</code></li>
+        <li>Archivo <code>solicitudes.csv</code> descargado con datos reales abierto en Excel</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MÓDULO 7 -->
+  <section class="module" id="modulo7">
+    <div class="module-header">
+      <div class="module-num">07</div>
+      <div>
+        <h2 class="module-title">Proyecto Integrador Final</h2>
+        <p class="module-subtitle">4 horas · Trabajo autónomo</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box"><strong>Resultado de aprendizaje:</strong> Entregar el sistema completo, funcional, organizado en la estructura profesional y publicado en GitHub con README e instrucciones de ejecución.</div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">✔</span><span class="step-title">Endpoints mínimos requeridos</span></div>
+        <div class="endpoints-table">
+          <div class="et-row header"><div>Método</div><div>Endpoint</div><div>Descripción</div></div>
+          <div class="et-row"><div class="badge-post">POST</div><div>/auth/registro</div><div>Registrar ciudadano (público)</div></div>
+          <div class="et-row"><div class="badge-post">POST</div><div>/auth/login</div><div>Login → token JWT</div></div>
+          <div class="et-row"><div class="badge-get">GET</div><div>/ciudadanos/me</div><div>Ver perfil propio (autenticado)</div></div>
+          <div class="et-row"><div class="badge-get">GET</div><div>/servicios/</div><div>Listar servicios (público)</div></div>
+          <div class="et-row"><div class="badge-post">POST</div><div>/servicios/</div><div>Crear servicio</div></div>
+          <div class="et-row"><div class="badge-put">PUT</div><div>/servicios/{id}</div><div>Actualizar servicio completo</div></div>
+          <div class="et-row"><div class="badge-patch">PATCH</div><div>/servicios/{id}</div><div>Actualizar servicio parcial</div></div>
+          <div class="et-row"><div class="badge-del">DELETE</div><div>/servicios/{id}</div><div>Desactivar servicio</div></div>
+          <div class="et-row"><div class="badge-get">GET</div><div>/servicios/buscar</div><div>Búsqueda con filtros</div></div>
+          <div class="et-row"><div class="badge-post">POST</div><div>/solicitudes/</div><div>Crear solicitud (autenticado)</div></div>
+          <div class="et-row"><div class="badge-get">GET</div><div>/solicitudes/mis-solicitudes</div><div>Ver mis solicitudes</div></div>
+          <div class="et-row"><div class="badge-get">GET</div><div>/solicitudes/</div><div>Listar todas (admin)</div></div>
+          <div class="et-row"><div class="badge-patch">PATCH</div><div>/solicitudes/{id}/estado</div><div>Cambiar estado</div></div>
+          <div class="et-row"><div class="badge-get">GET</div><div>/solicitudes/buscar</div><div>Búsqueda con filtros y paginación</div></div>
+          <div class="et-row"><div class="badge-get">GET</div><div>/solicitudes/exportar/csv</div><div>Exportar a CSV</div></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">📋</span><span class="step-title">Rúbrica de evaluación</span></div>
+        <div class="rubrica-table">
+          <div class="rb-row header"><div>Criterio</div><div>Cumple</div><div>Parcial</div><div>No cumple</div></div>
+          <div class="rb-row"><div>Todos los endpoints funcionan desde Swagger</div><div class="pts">5</div><div class="pts">3</div><div class="pts">0</div></div>
+          <div class="rb-row"><div>JWT funciona: registro, login y protección de rutas</div><div class="pts">5</div><div class="pts">3</div><div class="pts">0</div></div>
+          <div class="rb-row"><div>Lógica de negocio M-M (no duplicar solicitudes activas)</div><div class="pts">5</div><div class="pts">3</div><div class="pts">0</div></div>
+          <div class="rb-row"><div>Validaciones Pydantic con mensajes claros</div><div class="pts">5</div><div class="pts">3</div><div class="pts">0</div></div>
+          <div class="rb-row"><div>CSV exportado con todos los campos requeridos</div><div class="pts">5</div><div class="pts">3</div><div class="pts">0</div></div>
+          <div class="rb-row"><div>Código organizado en la estructura de carpetas</div><div class="pts">5</div><div class="pts">3</div><div class="pts">0</div></div>
+          <div class="rb-row"><div>README con instrucciones para ejecutar el proyecto</div><div class="pts">5</div><div class="pts">3</div><div class="pts">0</div></div>
+          <div class="rb-row"><div>El .env NO está en el repositorio (.env.example en su lugar)</div><div class="pts">5</div><div class="pts">3</div><div class="pts">0</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entregable-box">
+      <div class="ent-title">✅ Entregable del Módulo 7</div>
+      <ul>
+        <li>Repositorio GitHub público con todo el código organizado</li>
+        <li>README.md con instrucciones de instalación y ejecución</li>
+        <li><code>.env.example</code> con las variables sin valores reales</li>
+        <li>Captura de <code>/docs</code> con todos los endpoints visibles</li>
+        <li>Captura de la secuencia completa: registro → login → crear solicitud → exportar CSV</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GUÍA DE PLANTILLA -->
+  <section class="module" id="plantilla">
+    <div class="module-header">
+      <div class="module-num">📐</div>
+      <div>
+        <h2 class="module-title">Guía de Reutilización como Plantilla</h2>
+        <p class="module-subtitle">Cómo adaptar este proyecto a tu sistema final</p>
+      </div>
+    </div>
+
+    <div class="objetivo-box"><strong>Propósito:</strong> El 70% del código de este proyecto es reutilizable en cualquier sistema de gestión. Esta sección explica exactamente qué copiar, qué adaptar y qué construir desde cero.</div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">1</span><span class="step-title">Paso 1 — Mapear tu dominio</span></div>
+        <div class="mapping-grid">
+          <div class="map-card">
+            <div class="map-title">Este proyecto</div>
+            <div class="map-item base">ciudadano <span>(usuario del sistema)</span></div>
+            <div class="map-item base">servicio <span>(recurso principal)</span></div>
+            <div class="map-item base">solicitud <span>(transacción)</span></div>
+          </div>
+          <div class="map-arrow">→</div>
+          <div class="map-card">
+            <div class="map-title">BiblioSmart</div>
+            <div class="map-item new">usuario</div>
+            <div class="map-item new">libro</div>
+            <div class="map-item new">préstamo</div>
+          </div>
+          <div class="map-arrow">→</div>
+          <div class="map-card">
+            <div class="map-title">Turnos médicos</div>
+            <div class="map-item new">paciente</div>
+            <div class="map-item new">especialidad</div>
+            <div class="map-item new">turno</div>
+          </div>
+          <div class="map-arrow">→</div>
+          <div class="map-card">
+            <div class="map-title">Tu proyecto</div>
+            <div class="map-item your">___________</div>
+            <div class="map-item your">___________</div>
+            <div class="map-item your">___________</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">2</span><span class="step-title">Paso 2 — Qué copiar sin cambios</span></div>
+        <div class="reuse-table">
+          <div class="rt-row2 header"><div>Archivo</div><div>Acción</div><div>Qué cambia</div></div>
+          <div class="rt-row2 copy"><div>database.py</div><div>✅ Copiar</div><div>Solo el nombre de la BD en .env</div></div>
+          <div class="rt-row2 copy"><div>auth.py</div><div>✅ Copiar</div><div>Nada — es genérico</div></div>
+          <div class="rt-row2 copy"><div>.env.example</div><div>✅ Copiar</div><div>Nada</div></div>
+          <div class="rt-row2 copy"><div>.gitignore</div><div>✅ Copiar</div><div>Nada</div></div>
+          <div class="rt-row2 copy"><div>requirements.txt</div><div>✅ Copiar</div><div>Solo si agregas librerías extra</div></div>
+          <div class="rt-row2 adapt"><div>dependencies.py</div><div>🔧 Adaptar</div><div>Cambiar Ciudadano por tu modelo de usuario</div></div>
+          <div class="rt-row2 adapt"><div>routers/auth.py</div><div>🔧 Adaptar</div><div>Cambiar modelo, estructura idéntica</div></div>
+          <div class="rt-row2 adapt"><div>main.py</div><div>🔧 Adaptar</div><div>Cambiar título y routers incluidos</div></div>
+          <div class="rt-row2 new"><div>models.py</div><div>🆕 Reescribir</div><div>Tus tablas con el mismo patrón ORM</div></div>
+          <div class="rt-row2 new"><div>schemas.py</div><div>🆕 Reescribir</div><div>Tus schemas con patrón Base/Create/Response</div></div>
+          <div class="rt-row2 new"><div>routers/*.py</div><div>🆕 Reescribir</div><div>CRUD con tu lógica de negocio específica</div></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">3</span><span class="step-title">Paso 3 — Tiempo estimado de adaptación</span></div>
+        <div class="time-grid">
+          <div class="time-card">
+            <div class="time-project">BiblioSmart</div>
+            <div class="time-hours">~19 horas</div>
+            <div class="time-detail">4 tablas nuevas · 3 routers nuevos · 2 reglas de negocio</div>
+          </div>
+          <div class="time-card">
+            <div class="time-project">Turnos Médicos</div>
+            <div class="time-hours">~19 horas</div>
+            <div class="time-detail">4 tablas nuevas · 3 routers nuevos · 4 reglas de negocio</div>
+          </div>
+          <div class="time-card">
+            <div class="time-project">Tu proyecto</div>
+            <div class="time-hours">~18–22 horas</div>
+            <div class="time-detail">Según cantidad de tablas y complejidad de la lógica</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">4</span><span class="step-title">Paso 4 — Los 7 pasos de adaptación</span></div>
+        <div class="steps-adapt">
+          <div class="sa-step"><span class="sa-num">1</span><span>Mapear tu dominio a las 3 entidades base de la plantilla</span></div>
+          <div class="sa-step"><span class="sa-num">2</span><span>Renombrar las 3 entidades en models.py, schemas.py y routers/</span></div>
+          <div class="sa-step"><span class="sa-num">3</span><span>Agregar las tablas nuevas con el mismo patrón ORM que ya aprendiste</span></div>
+          <div class="sa-step"><span class="sa-num">4</span><span>Copiar los routers base y renombrarlos según tu dominio</span></div>
+          <div class="sa-step"><span class="sa-num">5</span><span>Escribir SOLO la lógica de negocio específica de tu dominio</span></div>
+          <div class="sa-step"><span class="sa-num">6</span><span>Adaptar los filtros a las columnas de tus tablas</span></div>
+          <div class="sa-step"><span class="sa-num">7</span><span>Copiar la exportación CSV y cambiar los campos del reporte</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APÉNDICE -->
+  <section class="module" id="apendice">
+    <div class="module-header">
+      <div class="module-num">⌘</div>
+      <div>
+        <h2 class="module-title">Referencia Rápida y Comandos</h2>
+        <p class="module-subtitle">Comandos esenciales, glosario y recursos</p>
+      </div>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="step">
+        <div class="step-header"><span class="step-letter">CMD</span><span class="step-title">Comandos esenciales del proyecto</span></div>
+        <div class="code-block">
+          <div class="code-toolbar"><span class="code-lang">bash · referencia rápida</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+          <pre><code># ── ENTORNO Y SERVIDOR ─────────────────────────────────────
+python -m venv venv && source venv/bin/activate   # Linux/macOS
+python -m venv venv && venv\Scripts\activate       # Windows
+
+pip install -r requirements.txt
+uvicorn app.main:app --reload                      # Desarrollo
+uvicorn app.main:app --host 0.0.0.0 --port 8000   # Red local
+
+# ── GIT ─────────────────────────────────────────────────────
+git init
+git add .
+git commit -m "feat: sistema servicios ciudadanos completo"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/servicios-ciudadanos.git
+git push -u origin main
+
+# Actualizar cambios
+git add .
+git commit -m "fix: descripcion del cambio"
+git push
+
+# ── POSTGRESQL DESDE TERMINAL ───────────────────────────────
+psql -U postgres                    # Conectar
+\l                                  # Listar bases de datos
+\c servicios_ciudadanos             # Conectar a la BD
+\dt                                 # Listar tablas
+SELECT * FROM solicitudes LIMIT 10; # Consulta rápida
+\q                                  # Salir</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">📖</span><span class="step-title">Glosario</span></div>
+        <div class="glosario-grid">
+          <div class="gl-item"><span class="gl-term">API REST</span><span class="gl-def">Interfaz web que usa verbos HTTP para operar sobre recursos.</span></div>
+          <div class="gl-item"><span class="gl-term">ORM</span><span class="gl-def">Capa de software que mapea clases Python a tablas de base de datos.</span></div>
+          <div class="gl-item"><span class="gl-term">JWT</span><span class="gl-def">Token firmado digitalmente que prueba la identidad sin consultar la BD en cada petición.</span></div>
+          <div class="gl-item"><span class="gl-term">bcrypt</span><span class="gl-def">Algoritmo de hashing unidireccional para almacenar contraseñas de forma segura.</span></div>
+          <div class="gl-item"><span class="gl-term">Endpoint</span><span class="gl-def">URL de la API que responde a un verbo HTTP específico.</span></div>
+          <div class="gl-item"><span class="gl-term">Schema Pydantic</span><span class="gl-def">Clase Python que define y valida la estructura de los datos de entrada o salida.</span></div>
+          <div class="gl-item"><span class="gl-term">Depends()</span><span class="gl-def">Mecanismo de FastAPI para inyectar dependencias (sesión BD, usuario actual).</span></div>
+          <div class="gl-item"><span class="gl-term">joinedload</span><span class="gl-def">Estrategia que resuelve relaciones en un solo JOIN, evitando el problema N+1.</span></div>
+          <div class="gl-item"><span class="gl-term">Borrado lógico</span><span class="gl-def">Marcar un registro como inactivo en lugar de eliminarlo físicamente.</span></div>
+          <div class="gl-item"><span class="gl-term">ilike</span><span class="gl-def">Filtro de texto insensible a mayúsculas/minúsculas en SQLAlchemy.</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header"><span class="step-letter">🔗</span><span class="step-title">Documentación oficial</span></div>
+        <div class="links-grid">
+          <a class="link-card" href="https://fastapi.tiangolo.com/" target="_blank"><div class="lc-name">FastAPI</div><div class="lc-url">fastapi.tiangolo.com</div></a>
+          <a class="link-card" href="https://docs.sqlalchemy.org/" target="_blank"><div class="lc-name">SQLAlchemy</div><div class="lc-url">docs.sqlalchemy.org</div></a>
+          <a class="link-card" href="https://docs.pydantic.dev/" target="_blank"><div class="lc-name">Pydantic v2</div><div class="lc-url">docs.pydantic.dev</div></a>
+          <a class="link-card" href="https://www.postgresql.org/docs/" target="_blank"><div class="lc-name">PostgreSQL</div><div class="lc-url">postgresql.org/docs</div></a>
+          <a class="link-card" href="https://passlib.readthedocs.io/" target="_blank"><div class="lc-name">passlib (bcrypt)</div><div class="lc-url">passlib.readthedocs.io</div></a>
+          <a class="link-card" href="https://python-jose.readthedocs.io/" target="_blank"><div class="lc-name">python-jose (JWT)</div><div class="lc-url">python-jose.readthedocs.io</div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div>
+        <div class="footer-brand">FastAPI + PostgreSQL · Servicios Ciudadanos</div>
+        <div class="footer-sub">© <span id="footer-year"></span> Ing. Luis Eladio Porras Camargo · SENA ADSO 228118 · CC BY-NC-ND 4.0</div>
+      </div>
+      <div class="footer-tags">
+        <span>FastAPI</span><span>PostgreSQL 16</span><span>SQLAlchemy</span>
+        <span>JWT</span><span>Pydantic v2</span><span>38 horas</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
