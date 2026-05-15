@@ -51,4 +51,4 @@ El 70% del código Python generado en este curso es reutilizable en cualquier si
 
 ---
 
-© 2025 Ing. Luis Eladio Porras Camargo · SENA CDMC Itagüí · ADSO 228118 · CC BY-NC-ND 4.0
+© 2026 Ing. Luis Eladio Porras Camargo · SENA CDMC Itagüí · ADSO · CC BY-NC-ND 4.0
