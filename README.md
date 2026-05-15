@@ -1,5 +1,5 @@
 # 🏛️ FastAPI + PostgreSQL · Servicios Ciudadanos
-### Guía de Aprendizaje SENA ADSO 228118 · 38 horas
+### Guía de Aprendizaje SENA ADSO · 38 horas
 
 Aplicación web estática con la guía completa del curso **FastAPI + PostgreSQL** para el sistema de Gestión de Servicios Ciudadanos. Del nivel básico al intermedio en 7 módulos progresivos.
 
@@ -51,4 +51,4 @@ El 70% del código Python generado en este curso es reutilizable en cualquier si
 
 ---
 
-© 2025 Ing. Luis Eladio Porras Camargo · SENA CDMC Itagüí · ADSO 228118 · CC BY-NC-ND 4.0
+© 2026 Ing. Luis Eladio Porras Camargo · SENA CDMC Itagüí · ADSO · CC BY-NC-ND 4.0
